@@ -1,0 +1,44 @@
+repository:
+  organization: prbhvgupta99-hue
+  default_branch: main
+
+linear:
+  workspace: prabhav-experiments
+  project: usdt-inr-vwap-vs-ds-price
+  states:
+    backlog: Backlog
+    in_progress: In Progress
+    review: In Review
+    done: Done
+
+branching:
+  pattern: feature/<ISSUE-ID>-<slug>
+
+specs:
+  directory: specs/
+
+ci:
+  run_on_pr: true
+  required_checks:
+    - lint
+    - typecheck
+    - unit_tests
+    - integration_tests
+    - security_scan
+
+deployment:
+  environments:
+    - name: staging
+      branch: main
+    - name: production
+      branch: release
+
+domains:
+  data_science:
+    dataset_validation: true
+    experiment_tracking: true
+  quant:
+    deterministic_tests: true
+    regression_backtests: true
+  backend:
+    api_contract_tests: true
