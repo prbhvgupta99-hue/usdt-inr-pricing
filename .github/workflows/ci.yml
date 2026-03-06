@@ -35,7 +35,7 @@ jobs:
           python-version: '3.11'
       - name: Install dependencies
         run: |
-          pip install -e . pytest
+          pip install pytest
       - name: Run unit tests
         run: PYTHONPATH=src pytest tests/ -v
 
@@ -49,7 +49,7 @@ jobs:
           python-version: '3.11'
       - name: Install dependencies
         run: |
-          pip install -e . pytest
+          pip install pytest
       - name: Run integration tests
         run: PYTHONPATH=src pytest tests/ -v
 
