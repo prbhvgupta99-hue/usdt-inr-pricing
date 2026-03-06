@@ -623,3 +623,32 @@ fi
 ---
 
 This implementation provides a deterministic, production-grade workflow that enables AI agents to reliably execute development tasks across multiple domains while maintaining quality gates and observability.
+
+---
+
+## Workflow Diagram
+
+```mermaid
+graph TD
+    A["Pick Linear Issue"] --> B["Generate Spec"]
+    B --> C["Create Branch: feature/<ISSUE-ID>-<slug>"]
+    C --> D["Implement & Write Tests"]
+    D --> E["Local Checks: black, flake8, mypy, pytest"]
+    E --> F["Pre-PR Review: AI analyzes diff"]
+    F --> G{"Critical Issues?"}
+    G -- Yes --> D
+    G -- No --> H["Push & Create PR"]
+    H --> I["Link PR to Linear Issue"]
+    I --> J["CI Pipeline: lint, typecheck, unit_tests, integration_tests, security_scan"]
+    J --> K{"CI Pass?"}
+    K -- No --> J
+    K -- Yes --> L["Code Review & Approval"]
+    L --> M{"Approved?"}
+    M -- No --> L
+    M -- Yes --> N["Merge to Main"]
+    N --> O["Deploy: Staging"]
+    O --> P{"Deploy OK?"}
+    P -- No --> O
+    P -- Yes --> Q["Deploy: Production"]
+    Q --> R["Update Linear Issue: Done"]
+```

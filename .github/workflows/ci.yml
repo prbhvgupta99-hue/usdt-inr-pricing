@@ -17,13 +17,13 @@ jobs:
           python-version: '3.11'
       - name: Install dependencies
         run: |
-          pip install flake8 black mypy
+          pip install flake8 black mypy pytest
       - name: Run black
         run: black --check .
       - name: Run flake8
         run: flake8 .
       - name: Run mypy
-        run: mypy .
+        run: mypy src/ tests/
 
   unit-tests:
     runs-on: ubuntu-latest
@@ -34,9 +34,10 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install dependencies
-        run: pip install -e . pytest
+        run: |
+          pip install pytest
       - name: Run unit tests
-        run: pytest tests/ -v
+        run: PYTHONPATH=src pytest tests/ -v
 
   integration-tests:
     runs-on: ubuntu-latest
@@ -47,16 +48,21 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install dependencies
-        run: pip install -e . pytest
+        run: |
+          pip install pytest
       - name: Run integration tests
-        run: pytest tests/integration/ -v
+        run: PYTHONPATH=src pytest tests/ -v
 
   security-scan:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - name: Run security scan
         run: |
           pip install safety bandit
           safety check
-          bandit -r .
+          bandit -r src/
