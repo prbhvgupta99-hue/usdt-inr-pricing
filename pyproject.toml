@@ -1,0 +1,31 @@
+[tool.poetry]
+name = "usdt-inr-pricing"
+version = "0.1.0"
+description = "USDT INR pricing analysis"
+authors = ["prabhavgupta"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
+pytest-cov = "^4.1"
+black = "^24.1"
+flake8 = "^7.0"
+mypy = "^1.8"
+
+[tool.poetry.urls]
+"Homepage" = "https://github.com/prbhvgupta99-hue/usdt-inr-pricing"
+
+[tool.black]
+line-length = 88
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
